@@ -1,0 +1,331 @@
+/* ============================================
+   📖 Major Detail Page Styles
+   ============================================ */
+
+/* === Major Hero === */
+.major-hero {
+  padding: var(--space-2xl);
+  background: linear-gradient(135deg, rgba(168,216,234,0.15), rgba(248,200,220,0.15));
+}
+
+.major-hero-header {
+  margin-bottom: var(--space-lg);
+}
+
+.major-hero-name {
+  font-size: var(--text-category);
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+}
+
+.major-hero-meta {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.major-hero-tags {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+/* === Content Grid === */
+.major-content-grid {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* === Major Section === */
+.major-section {
+  padding: var(--space-2xl);
+}
+
+.major-section-title {
+  font-size: var(--text-subcategory);
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.major-section-body {
+  line-height: var(--leading-relaxed);
+}
+
+.major-principle-text {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  font-style: italic;
+  padding-left: var(--space-lg);
+  border-left: 3px solid var(--gradient-primary-vivid);
+  border-image: var(--gradient-primary-vivid) 1;
+}
+
+/* === Course List === */
+.course-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.course-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: var(--text-body);
+}
+
+.course-difficulty {
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.course-semester {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* === Requirements === */
+.requirement-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.req-block {
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.req-block h4 {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.req-block p {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.competition-level {
+  color: var(--coral) !important;
+}
+
+/* === Career Stats === */
+.career-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.career-stat {
+  text-align: center;
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+}
+
+.career-stat-value {
+  display: block;
+  font-size: var(--text-category);
+  font-weight: 800;
+  background: var(--gradient-primary-vivid);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.career-stat-label {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.career-directions h4 {
+  margin-bottom: var(--space-sm);
+}
+
+.direction-tags {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+/* === Salary Chart === */
+.salary-chart {
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+}
+
+.salary-chart h4 {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 200px;
+  gap: var(--space-md);
+}
+
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 60px;
+  background: var(--gradient-primary-vivid);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  min-height: 20px;
+  position: relative;
+  transform-origin: bottom;
+  animation: bar-grow 0.8s var(--ease-out-back) forwards;
+  transform: scaleY(0);
+}
+
+.chart-bar-value {
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.chart-bar-label {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* === Pitfall Section === */
+.pitfall-section {
+  border: 2px solid var(--coral-soft);
+}
+
+.pitfall-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.pitfall-item {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--gradient-warn);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  border-left: 4px solid var(--coral);
+}
+
+/* === Reviews === */
+.review-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.review-card {
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.review-source {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.review-rating {
+  font-size: var(--text-small);
+}
+
+.review-content {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* === Video === */
+.video-embed {
+  margin-bottom: var(--space-md);
+}
+
+.video-placeholder {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* === Actions === */
+.major-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .major-content-grid {
+    gap: var(--space-md);
+  }
+
+  .major-section {
+    padding: var(--space-lg);
+  }
+
+  .career-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .requirement-blocks {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-bars {
+    height: 150px;
+  }
+}

@@ -1,0 +1,160 @@
+/* ============================================
+   🧠 MBTI Test Page Styles
+   ============================================ */
+
+.test-hero {
+  text-align: center;
+  padding: var(--space-4xl) 0 var(--space-2xl);
+}
+
+.test-hero h1 {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+}
+
+.test-hero p {
+  color: var(--text-secondary);
+  font-size: var(--text-subcategory);
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+}
+
+.test-mode-selector {
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3xl);
+}
+
+.test-mode-card {
+  padding: var(--space-2xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: center;
+  width: 280px;
+  transition: all 0.35s var(--ease-out-expo);
+}
+
+.test-mode-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--blue-mid);
+}
+
+.test-mode-card.selected {
+  border-color: var(--pink-mid);
+  box-shadow: var(--shadow-hover), var(--shadow-glow-pink);
+}
+
+.test-mode-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.test-mode-title {
+  font-size: var(--text-subcategory);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.test-mode-desc {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.test-mode-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* === Test Container === */
+.test-container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0 var(--space-4xl);
+}
+
+.test-progress {
+  text-align: center;
+}
+
+.test-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border-soft);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.test-progress-text {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+/* === Test Question === */
+.test-question {
+  animation: scale-in 0.4s var(--ease-out-back);
+}
+
+.test-option {
+  transition: all 0.25s var(--ease-out-expo);
+  border: 2px solid var(--border-soft);
+  text-align: left;
+  width: 100%;
+}
+
+.test-option:hover {
+  border-color: var(--blue-mid);
+  background: rgba(168, 216, 234, 0.08);
+  transform: translateX(4px);
+}
+
+.test-option:active {
+  transform: scale(0.98);
+}
+
+/* === Test Results === */
+.test-results {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0 var(--space-4xl);
+}
+
+/* Dimension bars */
+.dimension-bars {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.dimension-bar-row {
+  margin-bottom: var(--space-lg);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .test-mode-selector {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .test-mode-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .test-hero {
+    padding: var(--space-2xl) 0;
+  }
+}

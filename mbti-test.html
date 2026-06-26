@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兴趣性格测试 | 高考志愿专业探索</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/test.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="nav-bar" id="navBar">
+    <a href="index.html" class="nav-logo">🎓 MajorExplorer</a>
+    <div class="nav-search" id="navSearch">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="搜索专业、课程、兴趣..." autocomplete="off">
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="mbti-test.html">🧠 兴趣测试</a>
+      <a href="compare.html">📊 专业对比 <span id="compareBadge" style="display:none;background:var(--pink-mid);color:white;border-radius:50%;padding:1px 6px;font-size:0.7rem;"></span></a>
+      <button class="btn btn-ghost" id="btnTTS" title="开启语音播报">🔊</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main style="min-height: 60vh;">
+    <!-- Mode Selection -->
+    <div id="testModeSection" class="container">
+      <div class="test-hero">
+        <h1>🧠 找到<span class="text-gradient">你的性格密码</span></h1>
+        <p>通过专业的性格与兴趣分析，发现最适合你的大学专业方向</p>
+      </div>
+
+      <div class="test-mode-selector">
+        <!-- Quick Test -->
+        <div class="test-mode-card card-hover-lift" onclick="selectMode('quick')" id="modeQuickCard">
+          <span class="test-mode-icon">⚡</span>
+          <h3 class="test-mode-title">趣味快速版</h3>
+          <p class="test-mode-desc">12道选择题，约3分钟完成。适合快速了解自己，获得初步专业方向推荐。</p>
+          <span class="test-mode-badge">⏱ 约3分钟</span>
+          <br><br>
+          <button class="btn btn-primary" onclick="selectMode('quick'); startTest();">开始快速测试 →</button>
+        </div>
+
+        <!-- Full Test -->
+        <div class="test-mode-card card-hover-lift" onclick="selectMode('full')" id="modeFullCard">
+          <span class="test-mode-icon">🔬</span>
+          <h3 class="test-mode-title">专业深度版</h3>
+          <p class="test-mode-desc">28道选择题，约8分钟完成。基于MBTI框架改编，覆盖更多维度，结果更精准。</p>
+          <span class="test-mode-badge">⏱ 约8分钟</span>
+          <br><br>
+          <button class="btn btn-outline" onclick="selectMode('full'); startTest();">开始深度测试 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Container (hidden initially) -->
+    <div id="testContainer" class="test-container" style="display:none;"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">🎓 MajorExplorer — 测试基于MBTI性格框架改编，仅供个人兴趣探索参考。</p>
+      <p class="footer-disclaimer">测试结果不作为专业选择建议，请结合自身实际情况和官方信息综合决策。</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/mbti.js"></script>
+  <script src="assets/js/compare.js"></script>
+  <script src="assets/js/tts.js"></script>
+  <script>
+    let selectedMode = 'quick';
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.getElementById('modeQuickCard').classList.toggle('selected', mode === 'quick');
+      document.getElementById('modeFullCard').classList.toggle('selected', mode === 'full');
+    }
+
+    function startTest() {
+      document.getElementById('testModeSection').style.display = 'none';
+      document.getElementById('testContainer').style.display = 'block';
+      // Scroll to test container
+      document.getElementById('testContainer').scrollIntoView({ behavior: 'smooth' });
+      MBTITest.startTest(selectedMode);
+    }
+
+    // Expose to global
+    window.selectMode = selectMode;
+    window.startTest = startTest;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initScrollAnimations();
+
+      // Default select quick mode
+      selectMode('quick');
+
+      // Search
+      const input = document.getElementById('globalSearchInput');
+      const dropdown = document.getElementById('searchDropdown');
+      if (input && dropdown) {
+        let timer;
+        input.addEventListener('input', async () => {
+          clearTimeout(timer);
+          const q = input.value.trim();
+          if (q.length < 1) { Search.closeDropdown('searchDropdown'); return; }
+          timer = setTimeout(async () => {
+            const results = await Search.search(q);
+            Search.renderResults(results, 'searchDropdown');
+          }, 250);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

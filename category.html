@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学科门类详情 | 高考志愿专业探索</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/category.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="nav-bar" id="navBar">
+    <a href="index.html" class="nav-logo">🎓 MajorExplorer</a>
+    <div class="nav-search" id="navSearch">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="搜索专业、课程、兴趣..." autocomplete="off">
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="mbti-test.html">🧠 兴趣测试</a>
+      <a href="compare.html">📊 专业对比 <span id="compareBadge" style="display:none;background:var(--pink-mid);color:white;border-radius:50%;padding:1px 6px;font-size:0.7rem;"></span></a>
+      <button class="btn btn-ghost" id="btnTTS" title="开启语音播报">🔊</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="categoryMain" style="padding: var(--space-2xl) 0 var(--space-4xl);">
+    <div class="container">
+      <div class="skeleton" style="height:200px;margin-bottom:2rem;"></div>
+      <div class="skeleton" style="height:60px;margin-bottom:1rem;"></div>
+      <div class="skeleton" style="height:400px;"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">🎓 MajorExplorer — 数据来源于教育部《普通高等学校本科专业目录》及相关公开信息。</p>
+      <p class="footer-disclaimer">本网站仅供高考志愿填报参考，具体录取信息以各高校官方招生简章为准。</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/tts.js"></script>
+  <script src="assets/js/compare.js"></script>
+  <script>
+    // Category page initialization
+    document.addEventListener('DOMContentLoaded', async () => {
+      initScrollAnimations();
+      initParallax();
+
+      // Get category ID from hash
+      const hash = window.location.hash.slice(1);
+      const categoryId = hash.startsWith('/category/') ? hash.split('/')[2] : null;
+
+      if (!categoryId) {
+        document.getElementById('categoryMain').innerHTML = '<div class="container"><p>未指定学科门类。<a href="index.html">返回首页</a></p></div>';
+        return;
+      }
+
+      // Render category page
+      const main = document.getElementById('categoryMain');
+      await renderCategoryPage(main, categoryId);
+
+      // Refresh animations
+      setTimeout(refreshScrollAnimations, 200);
+
+      // Setup search
+      setupGlobalSearchPage();
+    });
+
+    function setupGlobalSearchPage() {
+      const input = document.getElementById('globalSearchInput');
+      const dropdown = document.getElementById('searchDropdown');
+      if (!input || !dropdown) return;
+      let timer;
+      input.addEventListener('input', async () => {
+        clearTimeout(timer);
+        const q = input.value.trim();
+        if (q.length < 1) { Search.closeDropdown('searchDropdown'); return; }
+        timer = setTimeout(async () => {
+          const results = await Search.search(q);
+          Search.renderResults(results, 'searchDropdown');
+        }, 250);
+      });
+    }
+  </script>
+</body>
+</html>

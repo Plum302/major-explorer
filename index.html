@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找到属于你的专业 | 高考志愿专业探索</title>
+  <meta name="description" content="探索中国高校800+本科专业，通过兴趣标签、MBTI测试、智能搜索找到最适合你的专业方向。">
+  <!-- Open Graph / WeChat / 朋友圈分享 -->
+  <meta property="og:title" content="🎓 找到属于你的专业 | 高考志愿专业探索">
+  <meta property="og:description" content="14大学科门类 · 800+细分专业 · MBTI兴趣测试 · 专业对比工具 · 学长学姐真实评价 · 视频讲解——科学匹配最适合你的大学专业方向">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MajorExplorer">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🎓 找到属于你的专业 | 高考志愿专业探索">
+  <meta name="twitter:description" content="14大学科门类 · 800+细分专业 · 全方位深度解析高考志愿填报">
+  <!-- WeChat specific -->
+  <meta itemprop="name" content="🎓 找到属于你的专业 | 高考志愿专业探索">
+  <meta itemprop="description" content="14大学科门类 · 800+细分专业 · MBTI测试 · 专业对比 · 帮你科学填报高考志愿">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/category.css">
+  <link rel="stylesheet" href="assets/css/major.css">
+</head>
+<body>
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="nav-bar" id="navBar">
+    <a href="#/" class="nav-logo" id="navLogo">🎓 MajorExplorer</a>
+    <div class="nav-search" id="navSearch">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="搜索专业、课程、兴趣..." autocomplete="off">
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="nav-links">
+      <a href="#/" id="navHome">首页</a>
+      <a href="mbti-test.html">🧠 兴趣测试</a>
+      <a href="compare.html">📊 专业对比 <span id="compareBadge" style="display:none;background:var(--pink-mid);color:white;border-radius:50%;padding:1px 6px;font-size:0.7rem;"></span></a>
+      <button class="btn btn-ghost" id="btnTTS" title="开启语音播报">🔊</button>
+    </div>
+  </nav>
+
+  <!-- ===== Home View (wrapped for SPA show/hide) ===== -->
+  <div id="homeWrapper">
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+      <div class="hero-bg">
+        <div class="hero-blob hero-blob--blue float-slow" style="top: -5%; left: -10%;"></div>
+        <div class="hero-blob hero-blob--pink float" style="top: 40%; right: -5%; animation-delay: 2s;"></div>
+        <div class="hero-blob hero-blob--blue float-slow" style="bottom: 10%; right: 30%; animation-delay: 4s;"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1 class="animate-on-scroll">找到<span class="text-gradient">属于你的专业</span></h1>
+          <p class="hero-subtitle animate-on-scroll">14大学科门类 · 800+细分专业 · 全方位深度解析<br>通过兴趣、性格、能力与前景，科学匹配最适合你的大学专业方向</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="window.location.href='mbti-test.html'">🧠 开始兴趣测试</button>
+          <button class="btn btn-outline" onclick="document.getElementById('tagCloud').scrollIntoView({behavior:'smooth'})">📚 浏览全部专业</button>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>↓ 向下滚动探索</span>
+      </div>
+    </section>
+
+    <!-- Interest Tag Cloud -->
+    <section class="section" id="interestSection">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">按兴趣发现专业</h2>
+        <p class="section-subtitle animate-on-scroll">多选兴趣标签，系统将综合计算匹配度为你智能推荐最适合的专业大类</p>
+        <div class="selected-tags-hint" id="selectedTagsHint" style="display:none;text-align:center;margin-bottom:var(--space-md);">
+          <span style="color:var(--text-secondary);font-size:var(--text-small);">已选标签：</span>
+          <span id="selectedTagsDisplay"></span>
+          <button class="btn btn-ghost" id="btnClearTags" style="font-size:var(--text-small);color:var(--coral);padding:0.25rem 0.75rem;">清除全部</button>
+        </div>
+        <div class="tag-cloud" id="tagCloud"></div>
+      </div>
+    </section>
+
+    <!-- Category Cards Grid -->
+    <section class="section" id="categorySection">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll" id="categoryGridTitle">全部学科门类</h2>
+        <p class="section-subtitle animate-on-scroll" id="categoryGridSubtitle">共14个学科门类，点击进入查看细分专业</p>
+        <div class="card-grid stagger-children" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="section quick-stats" id="statsSection">
+      <div class="container">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card glass-card animate-on-scroll">
+            <span class="stat-number count-up" id="statMajors">14</span>
+            <span class="stat-label">学科门类</span>
+          </div>
+          <div class="stat-card glass-card animate-on-scroll">
+            <span class="stat-number count-up" id="statSubcategories">90+</span>
+            <span class="stat-label">专业类</span>
+          </div>
+          <div class="stat-card glass-card animate-on-scroll">
+            <span class="stat-number count-up" id="statMajorsTotal">800+</span>
+            <span class="stat-label">细分专业</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SPA Detail View Container ===== -->
+  <main id="appContent" style="display:none;padding:var(--space-2xl) 0 var(--space-4xl);min-height:60vh;"></main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">🎓 MajorExplorer — 数据来源于教育部《普通高等学校本科专业目录》、学信网、各大招聘平台及高校公开信息。</p>
+      <p class="footer-disclaimer">本网站仅供高考志愿填报参考，不构成报考建议。具体录取信息以各高校官方招生简章为准。</p>
+    </div>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/compare.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/tts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+/* ============================================
+   🎬 Major Explorer — Animation System
+   页面过渡 | 滚动动画 | 微交互 | 视差
+   ============================================ */
+
+/* === Page Transitions (View Transition API) === */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: fade-out-scale 0.4s var(--ease-out-expo) forwards;
+}
+
+::view-transition-new(root) {
+  animation: fade-in-scale 0.5s var(--ease-out-expo) 0.1s forwards;
+}
+
+@keyframes fade-out-scale {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === Scroll-Driven Animations === */
+/* Fade in from below */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-on-scroll--left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.animate-on-scroll--left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-on-scroll--right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.animate-on-scroll--right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delay for grid children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 80ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 160ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 240ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 320ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 400ms; }
+.stagger-children > *:nth-child(7) { transition-delay: 480ms; }
+.stagger-children > *:nth-child(8) { transition-delay: 560ms; }
+.stagger-children > *:nth-child(9) { transition-delay: 640ms; }
+.stagger-children > *:nth-child(10) { transition-delay: 720ms; }
+.stagger-children > *:nth-child(n+11) { transition-delay: 800ms; }
+
+/* === Floating Animation (background decorations) === */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(1deg); }
+  66% { transform: translateY(6px) rotate(-1deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-5px) translateX(-8px); }
+  75% { transform: translateY(-25px) translateX(5px); }
+}
+
+@keyframes float-rotate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: float-slow 12s ease-in-out infinite;
+}
+
+.float-rotate {
+  animation: float-rotate 8s ease-in-out infinite;
+}
+
+/* === Pulse Glow === */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(168, 216, 234, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(248, 200, 220, 0.5); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* === Card Hover Effects === */
+.card-hover-lift {
+  transition: transform 0.3s var(--ease-out-back), box-shadow 0.3s var(--ease-out-expo);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-hover-glow-blue:hover {
+  box-shadow: var(--shadow-hover), var(--shadow-glow-blue);
+}
+
+.card-hover-glow-pink:hover {
+  box-shadow: var(--shadow-hover), var(--shadow-glow-pink);
+}
+
+/* === Ripple Click Effect (JS-applied) === */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* === Tag Bounce === */
+@keyframes tag-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.tag-active {
+  animation: tag-pop 0.4s var(--ease-spring);
+}
+
+/* === Number Count Up === */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-up {
+  display: inline-block;
+  animation: count-up 0.5s var(--ease-out-back) forwards;
+}
+
+/* === Slide In Panel (for detail pages) === */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-out-right {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.slide-panel {
+  animation: slide-in-right 0.5s var(--ease-out-expo) forwards;
+}
+
+.slide-panel--exit {
+  animation: slide-out-right 0.3s var(--ease-out-expo) forwards;
+}
+
+/* === Scale In (modals, popups) === */
+@keyframes scale-in {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.scale-in {
+  animation: scale-in 0.3s var(--ease-out-back) forwards;
+}
+
+/* === Shake (error/warning) === */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* === Fade In === */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fade-in 0.5s var(--ease-out-expo) forwards;
+}
+
+/* === Slide Up === */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-up {
+  animation: slide-up 0.5s var(--ease-out-back) forwards;
+}
+
+/* === Progress Bar Animation === */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-bar-fill {
+  animation: progress-fill 1.2s var(--ease-out-expo) forwards;
+}
+
+/* === Skeleton Pulse (already in global, reinforcement) === */
+.skeleton-pulse {
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* === Drawer / Accordion === */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.accordion-content.open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content > div {
+  min-height: 0;
+}
+
+/* === Hero decoration blobs === */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-blob--blue {
+  background: var(--blue-light);
+  width: 300px;
+  height: 300px;
+}
+
+.hero-blob--pink {
+  background: var(--pink-light);
+  width: 250px;
+  height: 250px;
+}
+
+/* === Results chart animation === */
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: bar-grow 0.8s var(--ease-out-back) forwards;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
